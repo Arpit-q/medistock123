@@ -1,0 +1,9 @@
+@model Medicine
+@{ ViewData["Title"] = "Add Medicine"; }
+<h1>Add Medicine</h1>
+<p class="text-muted">Enter the medicine and stock details.</p>
+<form asp-action="Create" method="post">
+    <partial name="_Form" model="Model" />
+    <div class="mt-4"><button type="submit" class="btn btn-primary">Save Medicine</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

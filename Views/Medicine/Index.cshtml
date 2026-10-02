@@ -1,0 +1,60 @@
+@model IEnumerable<Medicine>
+@{
+    ViewData["Title"] = "Inventory Dashboard";
+    var all = Model.ToList();
+}
+<h1 class="mb-1">Medical Stock Inventory</h1>
+<p class="text-muted">Basic medicine stock, expiry and low-stock tracking.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2"><div class="stat-card"><div class="stat-number">@all.Count</div><div>Total Medicines</div></div></div>
+    <div class="col-6 col-lg-2"><div class="stat-card"><div class="stat-number">@all.Sum(m => m.Quantity)</div><div>Total Units</div></div></div>
+    <div class="col-6 col-lg-2"><div class="stat-card warning"><div class="stat-number">@all.Count(m => m.DaysToExpiry >= 0 && m.DaysToExpiry <= 30)</div><div>Expiring Soon</div></div></div>
+    <div class="col-6 col-lg-2"><div class="stat-card danger"><div class="stat-number">@all.Count(m => m.DaysToExpiry < 0)</div><div>Expired</div></div></div>
+    <div class="col-6 col-lg-2"><div class="stat-card warning"><div class="stat-number">@all.Count(m => m.Quantity > 0 && m.Quantity <= 10)</div><div>Low Stock</div></div></div>
+    <div class="col-6 col-lg-2"><div class="stat-card danger"><div class="stat-number">@all.Count(m => m.Quantity == 0)</div><div>Out of Stock</div></div></div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Medicine List</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Add Medicine</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input class="form-control" name="search" value="@ViewBag.Search" placeholder="Search medicine, category or batch" /></div>
+    <div class="col-md-3">
+        <select name="filter" class="form-select">
+            <option value="">All Medicines</option>
+            @if (ViewBag.Filter == "expiring") { <option value="expiring" selected>Expiring Soon</option> } else { <option value="expiring">Expiring Soon</option> }
+            @if (ViewBag.Filter == "expired") { <option value="expired" selected>Expired</option> } else { <option value="expired">Expired</option> }
+            @if (ViewBag.Filter == "lowstock") { <option value="lowstock" selected>Low Stock</option> } else { <option value="lowstock">Low Stock</option> }
+            @if (ViewBag.Filter == "outofstock") { <option value="outofstock" selected>Out of Stock</option> } else { <option value="outofstock">Out of Stock</option> }
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100">Search</button></div>
+    <div class="col-md-2"><a asp-action="Index" class="btn btn-outline-secondary w-100">Reset</a></div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead class="table-dark"><tr><th>Medicine</th><th>Category</th><th>Batch</th><th>Qty</th><th>Price</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach (var item in Model)
+{
+    var expiryClass = item.ExpiryStatus == "Expired" ? "badge bg-danger" : item.ExpiryStatus == "Expiring Soon" ? "badge bg-warning text-dark" : "badge bg-success";
+    var stockClass = item.StockStatus == "Out of Stock" ? "badge bg-danger" : item.StockStatus == "Low Stock" ? "badge bg-warning text-dark" : "badge bg-success";
+    <tr>
+        <td class="fw-semibold">@item.Name</td><td>@item.Category</td><td>@item.BatchNumber</td>
+        <td><span class="@stockClass">@item.Quantity - @item.StockStatus</span></td>
+        <td>₹@item.Price</td><td>@item.ExpiryDate.ToString("dd MMM yyyy")</td>
+        <td><span class="@expiryClass">@item.ExpiryStatus</span></td>
+        <td class="text-nowrap">
+            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">View</a>
+            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+</div>

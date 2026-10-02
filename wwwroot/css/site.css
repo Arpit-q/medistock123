@@ -1,0 +1,8 @@
+body { background: #f7f8fa; }
+.navbar-brand { font-weight: 700; }
+.stat-card { background:#fff; border:1px solid #dee2e6; border-radius:12px; padding:18px; text-align:center; min-height:105px; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+.stat-card.warning { border-left:5px solid #ffc107; }
+.stat-card.danger { border-left:5px solid #dc3545; }
+.stat-number { font-size:1.8rem; font-weight:700; }
+.table { background:#fff; }
+footer { background:#fff; }

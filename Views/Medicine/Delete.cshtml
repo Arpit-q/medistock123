@@ -1,0 +1,10 @@
+@model Medicine
+@{ ViewData["Title"] = "Delete Medicine"; }
+<h1>Delete Medicine</h1>
+<div class="alert alert-warning mt-3">Are you sure you want to delete <strong>@Model.Name</strong>?</div>
+<div class="card mb-3"><div class="card-body">Batch: @Model.BatchNumber | Quantity: @Model.Quantity | Expiry: @Model.ExpiryDate.ToString("dd MMM yyyy")</div></div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

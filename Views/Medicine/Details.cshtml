@@ -1,0 +1,18 @@
+@model Medicine
+@{ ViewData["Title"] = "Medicine Details"; }
+<h1>Medicine Details</h1>
+<div class="card mt-3"><div class="card-body">
+    <h2 class="h4">@Model.Name</h2>
+    <dl class="row mt-4">
+        <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.Category</dd>
+        <dt class="col-sm-4">Batch Number</dt><dd class="col-sm-8">@Model.BatchNumber</dd>
+        <dt class="col-sm-4">Quantity</dt><dd class="col-sm-8">@Model.Quantity (@Model.StockStatus)</dd>
+        <dt class="col-sm-4">Price</dt><dd class="col-sm-8">₹@Model.Price</dd>
+        <dt class="col-sm-4">Manufacturing Date</dt><dd class="col-sm-8">@Model.ManufacturingDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-4">Expiry Date</dt><dd class="col-sm-8">@Model.ExpiryDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-4">Expiry Status</dt><dd class="col-sm-8">@Model.ExpiryStatus (@Model.DaysToExpiry days)</dd>
+        <dt class="col-sm-4">Supplier</dt><dd class="col-sm-8">@Model.Supplier</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</div></div>
